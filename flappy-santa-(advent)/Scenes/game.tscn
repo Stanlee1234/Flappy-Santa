@@ -1,25 +1,50 @@
-[gd_scene format=3 uid="uid://cvpvhixe2ros"]
+[gd_scene format=3 uid="uid://dfcde0dolbhln"]
 
-[ext_resource type="Script" uid="uid://c26rh6ayln70w" path="res://Scripts/player.gd" id="1_qxrlw"]
-[ext_resource type="Texture2D" uid="uid://c4av8ur5lnutd" path="res://Assets/flappy.png" id="2_wrm1d"]
+[ext_resource type="Script" uid="uid://7b4cdmgvyuap" path="res://Scripts/game.gd" id="1_3dryh"]
+[ext_resource type="PackedScene" uid="uid://cvpvhixe2ros" path="res://Scenes/player.tscn" id="1_ebmjs"]
+[ext_resource type="Texture2D" uid="uid://6ib2pfgkx47y" path="res://Assets/bg.png" id="2_qxrlw"]
+[ext_resource type="Texture2D" uid="uid://bpq3hkp0eyacb" path="res://Assets/ground.png" id="3_wrm1d"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wrm1d"]
+texture = ExtResource("2_qxrlw")
+texture_region_size = Vector2i(64, 64)
+0:0/size_in_atlas = Vector2i(13, 12)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3dryh"]
+texture = ExtResource("3_wrm1d")
+texture_region_size = Vector2i(64, 64)
+0:0/size_in_atlas = Vector2i(27, 2)
+0:0/0 = 0
+0:0/0/z_index = 1
+
+[sub_resource type="TileSet" id="TileSet_soorf"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_wrm1d")
+sources/1 = SubResource("TileSetAtlasSource_3dryh")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_soorf"]
-size = Vector2(24, 13)
 
-[node name="Game" type="Node2D" unique_id=550773384]
+[node name="Game" type="Node" unique_id=698012291]
+script = ExtResource("1_3dryh")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=180638476]
-motion_mode = 1
-script = ExtResource("1_qxrlw")
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1138809239]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=853854386]
-texture = ExtResource("2_wrm1d")
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=953580117]
+tile_map_data = PackedByteArray(0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 255, 255, 1, 0, 0, 0, 0, 0, 0, 48)
+tile_set = SubResource("TileSet_soorf")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=597627818]
-position = Vector2(1, 6.5)
+[node name="Player" parent="." unique_id=180638476 instance=ExtResource("1_ebmjs")]
+position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1679423383]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=505884942]
+position = Vector2(0, 22)
 shape = SubResource("RectangleShape2D_soorf")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1493808542]
-offset = Vector2(300, 0)
-limit_top = 0
-limit_bottom = 640
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=1691630630]
+position = Vector2(0, 618)
+shape = SubResource("RectangleShape2D_soorf")

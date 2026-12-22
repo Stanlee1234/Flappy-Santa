@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cvpvhixe2ros"]
+
+[ext_resource type="Script" uid="uid://c26rh6ayln70w" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://c4av8ur5lnutd" path="res://Assets/flappy.png" id="2_6t5aa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_soorf"]
+size = Vector2(24, 13)
+
+[node name="Player" type="CharacterBody2D" unique_id=180638476]
+scale = Vector2(1.5, 1.5)
+motion_mode = 1
+script = ExtResource("1_cvnsp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=853854386]
+texture = ExtResource("2_6t5aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597627818]
+position = Vector2(1, 6.5)
+shape = SubResource("RectangleShape2D_soorf")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1493808542]
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 640
