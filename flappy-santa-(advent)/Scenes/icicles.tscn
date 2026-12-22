@@ -37,3 +37,5 @@ shape = SubResource("RectangleShape2D_soorf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=1324936923]
 shape = SubResource("RectangleShape2D_6lkt2")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]

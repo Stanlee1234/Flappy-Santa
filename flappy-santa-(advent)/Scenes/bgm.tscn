@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://qgb06dr3rpb0"]
+
+[ext_resource type="AudioStream" uid="uid://b6yi2toxrxx78" path="res://Assets/christmas-mood-by-alex-productions.mp3" id="1_2kasm"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" unique_id=1889068157]
+stream = ExtResource("1_2kasm")
+volume_db = -20.07
+autoplay = true

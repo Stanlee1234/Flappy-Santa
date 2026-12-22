@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cvpvhixe2ros" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Texture2D" uid="uid://6ib2pfgkx47y" path="res://Assets/bg.png" id="2_qxrlw"]
 [ext_resource type="Texture2D" uid="uid://bpq3hkp0eyacb" path="res://Assets/ground.png" id="3_wrm1d"]
+[ext_resource type="FontFile" uid="uid://b5d5xul5eqhbn" path="res://Assets/augiepixel.ttf" id="5_wowpa"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wrm1d"]
 texture = ExtResource("2_qxrlw")
@@ -48,3 +49,28 @@ shape = SubResource("RectangleShape2D_soorf")
 [node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=1691630630]
 position = Vector2(0, 618)
 shape = SubResource("RectangleShape2D_soorf")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1153555329]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1615821671]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_wowpa")
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1925325034]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_wowpa")
+theme_override_font_sizes/font_size = 32
+text = "Press W, Space, or Up arrow to jump!"
+horizontal_alignment = 1
+vertical_alignment = 1
